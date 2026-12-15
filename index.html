@@ -1744,7 +1744,7 @@ body.playing { overflow: hidden; }
     }
 
     function spawnBoss(g) {
-        var hp = 46 + g.level * 16;
+        var hp = 30 + g.level * 9;
         g.boss = {
             x: W / 2, y: -90, hp: hp, maxHp: hp, t: 0, mode: 'enter',
             hit: 0, atkCd: 2.4, volley: 0, dying: 0, flap: 0, aim: 0, charge: 0,
@@ -1894,9 +1894,9 @@ body.playing { overflow: hidden; }
             var dy = input.target.y - st.playerY;
             var dist = Math.hypot(dx, dy);
             if (dist > 0.01) {
-                var follow = 1 - Math.exp(-dt / 0.028);
+                var follow = 1 - Math.exp(-dt / 0.022);
                 var mx = dx * follow, my = dy * follow;
-                var maxStep = speed * 3.6 * dt;
+                var maxStep = speed * 4.2 * dt;
                 var mlen = Math.hypot(mx, my);
                 if (mlen > maxStep) { mx *= maxStep / mlen; my *= maxStep / mlen; }
                 st.playerX += mx;
@@ -2282,7 +2282,7 @@ body.playing { overflow: hidden; }
             return;
         }
         bo.sway += dt * 0.85;
-        bo.x = W / 2 + Math.sin(bo.sway) * (W * 0.28);
+        bo.x = W / 2 + Math.sin(bo.sway) * Math.min(W * 0.26, W / 2 - 74);
         bo.y = 150 + Math.sin(bo.sway * 1.7) * 18;
         bo.flap += dt * 6;
         if (bo.charge > 0) {
