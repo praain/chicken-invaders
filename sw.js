@@ -1,5 +1,5 @@
 /* Offline cache for the game. */
-var CACHE = 'chicken-invaders-v3';
+var CACHE = 'chicken-invaders-v4';
 var FILES = ['./', './index.html', './manifest.webmanifest', './4-icon-192.png', './5-icon-512.png'];
 
 self.addEventListener('install', function (event) {
